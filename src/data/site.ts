@@ -11,7 +11,7 @@ export const site = {
 } as const;
 
 export const contacts = {
-  telegram: { url: 'https://t.me/sofi_sapphire', handle: '@sofi_sapphire' },
+  telegram: { url: 'https://t.me/sofa_sapphire', handle: '@sofa_sapphire' },
   instagram: { url: 'https://instagram.com/sofa.sapphire', handle: '@sofa.sapphire' },
   phone: { href: 'tel:+375333511686', label: '+375 33 351-16-86' },
 } as const;
