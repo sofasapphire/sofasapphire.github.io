@@ -8,6 +8,19 @@ collections:
     media_folder: /src/assets/home
     public_folder: /src/assets/home
     files:
+      - name: hero
+        label: Баннер (надпись на первом экране)
+        file: src/data/pages/home/hero.json
+        fields:
+          - { name: eyebrow, label: Строка над заголовком, hint: 'Имя, профессия, город' }
+          - name: title
+            label: Крупная надпись
+            widget: text
+            hint: Перенос строки — Enter. Лучше до 45 знаков — иначе на телефоне закроет лица
+          - { name: text, label: Строка под заголовком }
+          - { name: button, label: Кнопка заявки }
+          - { name: buttonPortfolio, label: Кнопка портфолио }
+
       - name: intro
         label: Вступление и три слова
         file: src/data/pages/home/intro.json

@@ -11,6 +11,7 @@
 | Виды съёмки                       | `src/data/categories.json` (админка → «Настройки сайта»)                                                                                |
 | Отзывы                            | `src/data/reviews.json` (админка → «Настройки сайта»)                                                                                   |
 | Тексты блоков главной             | `src/data/pages/home/<блок>.json` (админка → «Главная страница»)                                                                        |
+| Надпись на первом экране (баннер) | `src/data/pages/home/hero.json` (админка → «Главная страница → Баннер»), вёрстка — `components/home/HeroSlider.astro`                   |
 | Слайды первого экрана             | `src/content/slides/<slug>/index.md` + фото (админка → «Слайдер на главной»)                                                            |
 | Портрет в «Обо мне»               | `about.json` → поле `photo` (админка → «Главная страница → Обо мне»), файлы — `src/assets/home/`                                        |
 | Страница «Обо мне»                | тексты — `src/data/pages/about/<блок>.json`, фото — `src/assets/about/`, вёрстка — `components/about/` (админка → «Страница „Обо мне“») |

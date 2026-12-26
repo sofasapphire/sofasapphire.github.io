@@ -6,11 +6,12 @@ import type { ImageMetadata } from 'astro';
 
 import about from './about.json';
 import certificate from './certificate.json';
+import hero from './hero.json';
 import intro from './intro.json';
 
 import { imageFinder } from '@/lib/images';
 
-export { about, certificate, intro };
+export { about, certificate, hero, intro };
 
 const image = imageFinder(
   import.meta.glob<{ default: ImageMetadata }>('/src/assets/home/*.{jpg,jpeg,png,webp}', {

@@ -1,13 +1,15 @@
 ---
 /**
  * Первый экран: фото на весь экран с плавной сменой (как на nadia-vaisse.com)
- * и крупное имя внизу. Слайды — коллекция src/content/slides (админка → «Слайдер на главной»).
+ * и баннер с надписью внизу. Слайды — коллекция src/content/slides (админка → «Слайдер на главной»),
+ * тексты — data/pages/home/hero.json (админка → «Главная страница → Баннер»).
  */
 import { Image } from 'astro:assets';
 
 import Button from '@/components/ui/Button.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { hero } from '@/data/pages/home';
 import { getHeroSlides } from '@/lib/slides';
-import { site } from '@/data/site';
 
 interface Props {
   /** Сколько мс показывается кадр (без учёта растворения). */
@@ -38,10 +40,12 @@ const slides = await getHeroSlides();
   </div>
 
   <div class="hero__text">
-    <h1>{site.name}</h1>
-    <p class="hero__sub">{site.role} · {site.city} · репортаж, свадьбы, семьи</p>
-    <div class="hero__action">
-      <Button href="/kontakty/" variant="light">Оставить заявку</Button>
+    <p class="hero__eyebrow">{hero.eyebrow}</p>
+    <h1><Lines text={hero.title} /></h1>
+    <p class="hero__sub">{hero.text}</p>
+    <div class="hero__actions">
+      <Button href="/kontakty/" variant="light">{hero.button}</Button>
+      <Button href="/portfolio/" variant="outline-light">{hero.buttonPortfolio}</Button>
     </div>
   </div>
 </section>
@@ -57,6 +61,7 @@ const slides = await getHeroSlides();
     align-items: flex-end;
     justify-content: center;
     min-height: min(100vh, 900px);
+    min-height: min(100svh, 900px); /* на телефоне кнопки не прячутся под панель браузера */
     text-align: center;
   }
   .hero::before {
@@ -65,12 +70,14 @@ const slides = await getHeroSlides();
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    /* Затемнение снизу: надпись читается и на светлых фото */
     background: linear-gradient(
       to bottom,
-      rgb(0 0 0 / 30%),
-      transparent 30%,
-      transparent 55%,
-      rgb(0 0 0 / 35%)
+      rgb(20 18 40 / 50%),
+      transparent 26%,
+      transparent 36%,
+      rgb(20 18 40 / 60%) 68%,
+      rgb(20 18 40 / 80%)
     );
   }
 
@@ -103,25 +110,57 @@ const slides = await getHeroSlides();
     position: relative;
     z-index: 2;
     animation: hero-in 1.6s var(--ease-soft) 0.3s both;
-    padding: 0 16px clamp(48px, 12vh, 110px);
+    padding: 0 16px clamp(40px, 8vh, 80px);
     color: #fff;
   }
   .hero__text h1 {
-    margin: 0;
-    letter-spacing: 0.12em;
-    opacity: 0.8;
+    margin: 0 0 0.35em;
+    font-size: clamp(2.6rem, 3.9vw, 3.5rem);
+    font-weight: 400;
+    text-wrap: balance;
   }
-  .hero__sub {
-    margin: 0;
-    font-size: 0.72rem;
+  .hero__eyebrow {
+    margin: 0 0 1.2em;
+    font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    opacity: 0.85;
+  }
+  .hero__sub {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
   }
 
-  .hero__action {
-    margin-top: 24px;
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  @media (max-width: 860px) {
+    .hero__text h1 {
+      font-size: min(8.4vw, 3rem);
+    }
+  }
+  /* Узкий телефон: всё компактнее, чтобы надпись не закрывала лица */
+  @media (max-width: 420px) {
+    .hero__eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+    .hero__sub {
+      font-size: 0.95rem;
+    }
+    .hero__actions {
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .hero__actions :global(.btn) {
+      padding-inline: 1.2em;
+    }
   }
 
   @keyframes hero-in {

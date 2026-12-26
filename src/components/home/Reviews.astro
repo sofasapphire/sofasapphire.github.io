@@ -48,6 +48,9 @@ const slots = Math.min(SLOTS, reviews.length);
     display: grid;
     grid-template-columns: repeat(var(--slots), 1fr);
     gap: 24px;
+    /* Пока отзывов мало, окошки не растягиваются на всю ширину */
+    max-width: calc(var(--slots) * 400px);
+    margin-inline: auto;
   }
   /* Все отзывы окошка лежат в одной ячейке — высота по самому длинному */
   .slot {

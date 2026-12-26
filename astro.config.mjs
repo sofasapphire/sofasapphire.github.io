@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import { dropUnusedPhotos } from './scripts/drop-unused-photos.mjs';
+
 // Адрес сайта. Поменять на свой домен, когда он будет куплен —
 // от него строятся canonical-ссылки, sitemap и og:url.
 const SITE_URL = 'https://sofasapphire.github.io';
@@ -26,7 +28,7 @@ const adminDevRoute = {
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
-  integrations: [adminDevRoute],
+  integrations: [adminDevRoute, dropUnusedPhotos],
   image: {
     // Оптимизацией фото занимается Astro (sharp): webp + несколько размеров.
     responsiveStyles: true,
