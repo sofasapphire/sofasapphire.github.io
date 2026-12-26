@@ -17,7 +17,8 @@ const { title = contactCta.title } = Astro.props;
     <h2 data-reveal>{title}</h2>
     <p class="lead" data-reveal>{contactCta.text}</p>
     <div class="actions" data-reveal>
-      <Button href={contacts.telegram.url} variant="light">Telegram</Button>
+      <Button href="/kontakty/" variant="light">Оставить заявку</Button>
+      <Button href={contacts.telegram.url} variant="outline-light">Telegram</Button>
       <Button href={contacts.instagram.url} variant="outline-light">Instagram</Button>
       <Button href={contacts.phone.href} variant="outline-light">Позвонить</Button>
     </div>

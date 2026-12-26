@@ -1,0 +1,18 @@
+---
+/** Страница для неверных адресов: GitHub Pages сам отдаёт её вместо своей ошибки. */
+import Button from '@/components/ui/Button.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Страница не найдена" noindex>
+  <PageHeader
+    eyebrow="404"
+    title="Такой страницы нет"
+    subtitle="Возможно, адрес изменился. Съёмки и контакты на месте."
+  />
+  <section class="section container center">
+    <Button href="/portfolio/">Смотреть съёмки</Button>
+    <Button href="/kontakty/" variant="ghost">Написать мне</Button>
+  </section>
+</BaseLayout>

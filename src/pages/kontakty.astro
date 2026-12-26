@@ -1,0 +1,33 @@
+---
+/** Страница «Контакты»: форма заявки и прямые контакты. Тексты — src/data/pages/contacts/. */
+import ContactList from '@/components/contacts/ContactList.astro';
+import RequestForm from '@/components/contacts/RequestForm.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { intro } from '@/data/pages/contacts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Контакты"
+  description="Связаться с фотографом Софой, Брест: Telegram, Instagram, телефон и заявка на съёмку."
+>
+  <PageHeader eyebrow={intro.eyebrow} title={intro.title} subtitle={intro.subtitle} />
+  <section class="section container contacts">
+    <RequestForm />
+    <ContactList />
+  </section>
+</BaseLayout>
+
+<style>
+  .contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .contacts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

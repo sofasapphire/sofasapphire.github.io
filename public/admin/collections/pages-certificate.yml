@@ -1,0 +1,43 @@
+# Раздел «Страница „Сертификат“». Файлы — src/data/pages/certificate/*.json.
+collections:
+  - name: certificate
+    label: Страница «Сертификат»
+    files:
+      - name: intro
+        label: 1. Заголовок страницы
+        file: src/data/pages/certificate/intro.json
+        fields:
+          - { name: eyebrow, label: Надпись над заголовком }
+          - { name: title, label: Заголовок }
+          - { name: subtitle, label: Пояснение, widget: text }
+
+      - name: look
+        label: 2. Как выглядит
+        file: src/data/pages/certificate/look.json
+        fields:
+          - { name: eyebrow, label: Надпись над заголовком }
+          - { name: title, label: Заголовок }
+          - { name: text, label: Текст, widget: text }
+          - name: facts
+            label: Главное о сертификате
+            label_singular: Пункт
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Название }
+              - { name: text, label: Текст, widget: text }
+
+      - name: steps
+        label: 3. Как подарить
+        file: src/data/pages/certificate/steps.json
+        fields:
+          - { name: eyebrow, label: Надпись над заголовком }
+          - { name: title, label: Заголовок }
+          - name: items
+            label: Шаги
+            label_singular: Шаг
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Название }
+              - { name: text, label: Текст, widget: text }

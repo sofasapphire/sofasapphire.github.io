@@ -28,7 +28,7 @@ const { photos } = shoot.data;
 const { Content } = await render(shoot);
 ---
 
-<BaseLayout title={`${shoot.data.title} · ${category.title}`}>
+<BaseLayout title={`${shoot.data.title} · ${category.title}`} cover={shoot.data.cover}>
   <article>
     <PageHeader
       title={shoot.data.title}

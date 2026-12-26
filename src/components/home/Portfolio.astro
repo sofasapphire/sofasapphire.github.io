@@ -10,14 +10,15 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { categories } from '@/data/categories';
 import { getShoots } from '@/lib/shoots';
 
-const items = await Promise.all(
+const all = await Promise.all(
   categories.map(async (category) => {
     const [latest] = await getShoots(category.slug);
     const cover = latest && { image: latest.data.cover, alt: latest.data.coverAlt };
     return { category, cover };
   }),
 );
-const [featured, ...rest] = items;
+// Вид без съёмок на главной не показываем: появится сам, когда в нём будет первая съёмка
+const [featured, ...rest] = all.filter((item) => item.cover);
 ---
 
 <section class="section container" id="portfolio">

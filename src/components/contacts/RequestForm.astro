@@ -1,0 +1,135 @@
+---
+/**
+ * Заявка на съёмку. Складывает ответы в готовое сообщение и открывает мессенджер:
+ * сайт статический и сам ничего не хранит. Поведение — scripts/request-form.ts.
+ * Вид съёмки можно передать в адресе: /kontakty/?vid=svadby (или ?vid=sertifikat).
+ */
+import { categories } from '@/data/categories';
+import { form } from '@/data/pages/contacts';
+import { contacts } from '@/data/site';
+---
+
+<form data-request data-telegram={contacts.telegram.url} data-instagram={contacts.instagram.url}>
+  <h2>{form.title}</h2>
+  <p>{form.text}</p>
+
+  <label>
+    <span>Как вас зовут</span>
+    <input name="name" autocomplete="given-name" required />
+  </label>
+  <div class="pair">
+    <label>
+      <span>Что снимаем</span>
+      <select name="kind">
+        {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
+        <option value="sertifikat">Подарочный сертификат</option>
+        <option value="drugoe">Другое</option>
+      </select>
+    </label>
+    <label data-date>
+      <span>Дата, если уже известна</span>
+      <input name="date" type="date" />
+    </label>
+  </div>
+  <label>
+    <span>Пара слов о съёмке</span>
+    <textarea name="comment" rows="4" placeholder={form.commentHint}></textarea>
+  </label>
+
+  <div class="send">
+    <button class="main" value="telegram">Отправить в Telegram</button>
+    <button value="instagram">Отправить в Instagram</button>
+  </div>
+  <p class="status" role="status" data-status></p>
+  <p class="note">{form.note}</p>
+</form>
+
+<script>
+  import '@/scripts/request-form.ts';
+</script>
+
+<style>
+  form {
+    padding: clamp(24px, 4vw, 48px);
+    border-top: 3px solid var(--color-accent);
+    background: var(--color-tint);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+  }
+  label {
+    display: block;
+    margin-bottom: 18px;
+  }
+  label[hidden] {
+    display: none;
+  }
+  label span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-accent-soft);
+    border-radius: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    /* 16px: на iPhone поле мельче заставляет страницу увеличиваться */
+    font: 400 16px/1.5 var(--font-body);
+  }
+  textarea {
+    resize: vertical;
+  }
+  :is(input, select, textarea, button):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 18px;
+  }
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  button {
+    flex: 1 1 210px;
+    min-height: 50px;
+    padding: 0.9em 1.4em;
+    border: 1px solid var(--color-accent);
+    background: transparent;
+    color: var(--color-accent);
+    font: 500 0.78rem var(--font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  button.main,
+  button:hover {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  button.main:hover {
+    background: var(--color-dark);
+  }
+  .status {
+    margin: 16px 0 0;
+    color: var(--color-accent);
+  }
+  .status:empty {
+    display: none;
+  }
+  .note {
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+</style>

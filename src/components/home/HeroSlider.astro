@@ -5,6 +5,7 @@
  */
 import { Image } from 'astro:assets';
 
+import Button from '@/components/ui/Button.astro';
 import { getHeroSlides } from '@/lib/slides';
 import { site } from '@/data/site';
 
@@ -39,6 +40,9 @@ const slides = await getHeroSlides();
   <div class="hero__text">
     <h1>{site.name}</h1>
     <p class="hero__sub">{site.role} · {site.city} · репортаж, свадьбы, семьи</p>
+    <div class="hero__action">
+      <Button href="/kontakty/" variant="light">Оставить заявку</Button>
+    </div>
   </div>
 </section>
 
@@ -114,6 +118,10 @@ const slides = await getHeroSlides();
     letter-spacing: 0.15em;
     text-transform: uppercase;
     opacity: 0.85;
+  }
+
+  .hero__action {
+    margin-top: 24px;
   }
 
   @keyframes hero-in {

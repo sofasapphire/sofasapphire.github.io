@@ -1,0 +1,62 @@
+---
+/** Прямые контакты рядом с формой заявки. Данные — data/site.ts */
+import { contacts, site } from '@/data/site';
+
+const items = [
+  { label: 'Telegram', text: contacts.telegram.handle, href: contacts.telegram.url },
+  { label: 'Instagram', text: contacts.instagram.handle, href: contacts.instagram.url },
+  { label: 'Телефон', text: contacts.phone.label, href: contacts.phone.href },
+];
+---
+
+<dl>
+  {
+    items.map((i) => (
+      <div>
+        <dt class="eyebrow">{i.label}</dt>
+        <dd>
+          <a
+            href={i.href}
+            target={i.href.startsWith('http') ? '_blank' : undefined}
+            rel={i.href.startsWith('http') ? 'noopener' : undefined}
+          >
+            {i.text}
+          </a>
+        </dd>
+      </div>
+    ))
+  }
+  <div>
+    <dt class="eyebrow">Где снимаю</dt>
+    <dd>{site.region}</dd>
+  </div>
+</dl>
+
+<style>
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  dl > div:first-child {
+    padding-top: 0;
+  }
+  dt {
+    margin-bottom: 4px;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+</style>

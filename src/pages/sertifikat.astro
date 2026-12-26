@@ -1,0 +1,19 @@
+---
+/** Страница «Сертификат». Тексты — src/data/pages/certificate/, вёрстка блоков — components/certificate/. */
+import CertificateLook from '@/components/certificate/CertificateLook.astro';
+import CertificateSteps from '@/components/certificate/CertificateSteps.astro';
+import ContactCta from '@/components/ui/ContactCta.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { intro } from '@/data/pages/certificate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Подарочный сертификат на фотосессию"
+  description="Подарочный сертификат на съёмку у фотографа Софы в Бресте: в форме арки, в конверте с сапфировой печатью. Действует полгода."
+>
+  <PageHeader eyebrow={intro.eyebrow} title={intro.title} subtitle={intro.subtitle} />
+  <CertificateLook />
+  <CertificateSteps />
+  <ContactCta title="Кому подарим съёмку?" />
+</BaseLayout>

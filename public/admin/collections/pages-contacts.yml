@@ -1,0 +1,21 @@
+# Раздел «Страница „Контакты“». Файлы — src/data/pages/contacts/*.json. Телефон и ники — src/data/site.ts.
+collections:
+  - name: contacts
+    label: Страница «Контакты»
+    files:
+      - name: intro
+        label: 1. Заголовок страницы
+        file: src/data/pages/contacts/intro.json
+        fields:
+          - { name: eyebrow, label: Надпись над заголовком }
+          - { name: title, label: Заголовок }
+          - { name: subtitle, label: Пояснение, widget: text }
+
+      - name: form
+        label: 2. Заявка
+        file: src/data/pages/contacts/form.json
+        fields:
+          - { name: title, label: Заголовок }
+          - { name: text, label: Пояснение, widget: text }
+          - { name: commentHint, label: Подсказка в поле «Пара слов о съёмке» }
+          - { name: note, label: Приписка под кнопками, widget: text }

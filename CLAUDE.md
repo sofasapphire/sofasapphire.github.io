@@ -15,6 +15,8 @@
 | Портрет в «Обо мне»               | `about.json` → поле `photo` (админка → «Главная страница → Обо мне»), файлы — `src/assets/home/`                                        |
 | Страница «Обо мне»                | тексты — `src/data/pages/about/<блок>.json`, фото — `src/assets/about/`, вёрстка — `components/about/` (админка → «Страница „Обо мне“») |
 | Страница «Цены»                   | тексты — `src/data/pages/prices/<блок>.json`, вёрстка — `components/prices/` (админка → «Страница „Цены“»)                              |
+| Страница «Сертификат»             | тексты — `src/data/pages/certificate/<блок>.json`, вёрстка — `components/certificate/`                                                  |
+| Страница «Контакты», заявка       | тексты — `src/data/pages/contacts/<блок>.json`, вёрстка — `components/contacts/`, логика — `src/scripts/request-form.ts`                |
 | Блок «Давайте снимем ваш момент»  | `src/data/blocks/contact-cta.json` (админка → «Общие блоки»)                                                                            |
 | Съёмка: текст, обложка, фото      | `src/content/shoots/<slug>/index.md`; схема — `src/content/schemas/shoots.ts`                                                           |
 | Раздел админки                    | `public/admin/collections/<раздел>.yml`, подключение — `admin/index.html`                                                               |

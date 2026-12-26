@@ -35,11 +35,19 @@ const columns = count === 4 ? 2 : Math.min(count, 3);
               </li>
             ))}
           </ul>
-          {category && (
-            <a class="link package__link" href={`/${category.slug}/`}>
-              Смотреть съёмки →
+          <p class="package__links">
+            <a
+              class="link"
+              href={`/kontakty/${category ? `?vid=${category.slug}` : '?vid=portrety'}`}
+            >
+              Узнать про дату →
             </a>
-          )}
+            {category && (
+              <a class="link" href={`/${category.slug}/`}>
+                Смотреть съёмки
+              </a>
+            )}
+          </p>
         </li>
       );
     })
@@ -134,11 +142,14 @@ const columns = count === 4 ? 2 : Math.min(count, 3);
     background: var(--color-accent-soft);
     transform: rotate(45deg);
   }
-  .package__link {
-    align-self: flex-start;
+  .package__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 0;
     font-size: 0.85rem;
   }
-  .package--featured .package__link {
+  .package--featured .link {
     color: var(--color-accent-soft);
   }
 
