@@ -21,7 +21,8 @@ import { contacts } from '@/data/site';
   <div class="pair">
     <label data-kind>
       <span>Что снимаем</span>
-      <select name="kind">
+      <select name="kind" required>
+        <option value="">Выберите</option>
         {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
         <option value="sertifikat">Подарочный сертификат</option>
         <option value="drugoe">Другое</option>
@@ -30,6 +31,7 @@ import { contacts } from '@/data/site';
     <label data-date>
       <span>Дата, если уже известна</span>
       <input name="date" type="date" />
+      <small data-date-error role="alert"></small>
     </label>
   </div>
   <label>
@@ -83,6 +85,14 @@ import { contacts } from '@/data/site';
     color: var(--color-ink);
     /* 16px: на iPhone поле мельче заставляет страницу увеличиваться */
     font: 400 16px/1.5 var(--font-body);
+  }
+  small {
+    display: block;
+    margin-top: 6px;
+    color: var(--color-error);
+  }
+  small:empty {
+    display: none;
   }
   textarea {
     resize: vertical;

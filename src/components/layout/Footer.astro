@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
   <div class="container footer__inner">
     <div>
       <p class="footer__brand">{site.brand}</p>
+      <p class="footer__motto">{site.motto}</p>
       <p class="muted">{site.role} · {site.region}</p>
     </div>
     <ul class="footer__links">
@@ -50,6 +51,14 @@ const year = new Date().getFullYear();
     font-size: 2.2rem;
     letter-spacing: 0;
     color: var(--color-accent-soft);
+  }
+  .footer__motto {
+    margin: 0 0 14px;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.3;
+    letter-spacing: 0;
   }
   .footer__links {
     display: flex;

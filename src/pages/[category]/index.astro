@@ -2,6 +2,7 @@
 /** Страница вида съёмки: заголовок + список съёмок. Генерируется для каждого вида из categories.json. */
 import type { GetStaticPaths } from 'astro';
 
+import PriceHint from '@/components/portfolio/PriceHint.astro';
 import ShootGrid from '@/components/portfolio/ShootGrid.astro';
 import ContactCta from '@/components/ui/ContactCta.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
@@ -27,7 +28,9 @@ const shoots = await getShoots(category.slug);
   title={category.title}
   description={`${category.title} — фотограф Софа, Брест. ${category.short}.`}
 >
-  <PageHeader eyebrow="портфолио" title={category.title} subtitle={category.short} />
+  <PageHeader eyebrow="портфолио" title={category.title} subtitle={category.short}>
+    <PriceHint category={category.slug} />
+  </PageHeader>
 
   <section class="section container">
     {
@@ -39,5 +42,5 @@ const shoots = await getShoots(category.slug);
     }
   </section>
 
-  <ContactCta />
+  <ContactCta requestHref={`/kontakty/?vid=${category.slug}`} />
 </BaseLayout>

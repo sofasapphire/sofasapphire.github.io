@@ -17,6 +17,7 @@
   --color-dark: #3b3965; /* фиолетово-синий 19-3832 */
   --color-on-dark: #f5f2f7;
   --color-line: #e3dde4;
+  --color-error: #a3324a; /* ошибка в поле заявки */
 
   /* Шрифты (как на nadia-vaisse.com) */
   --font-heading: 'Cormorant', Georgia, serif;

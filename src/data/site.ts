@@ -3,6 +3,7 @@
 export const site = {
   name: 'Софа',
   brand: 'Sofa Sapphire',
+  motto: 'все грани момента',
   role: 'фотограф',
   city: 'Брест',
   region: 'Брест и область',

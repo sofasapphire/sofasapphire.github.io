@@ -1,0 +1,40 @@
+---
+/** Цена рядом со съёмками: строка в шапке вида съёмки и самой съёмки. Данные — data/pages/prices/packages.json */
+import { getPackage } from '@/data/pages/prices';
+
+interface Props {
+  /** Адрес вида съёмки (slug из categories.json). */
+  category: string;
+}
+
+const pack = getPackage(Astro.props.category);
+---
+
+{
+  pack && (
+    <p class="price" data-reveal>
+      <span class="price__sum">{pack.price}</span>
+      {pack.duration && <span>{pack.duration}</span>}
+      <a class="link" href="/ceny/">
+        Все цены
+      </a>
+    </p>
+  )
+}
+
+<style>
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px 18px;
+    margin: 28px 0 0;
+  }
+  .price__sum {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: var(--color-accent);
+  }
+</style>

@@ -8,4 +8,8 @@ import included from './included.json';
 import intro from './intro.json';
 import packages from './packages.json';
 
+/** Пакет для вида съёмки. Своего нет — «Индивидуальная съёмка» (пакет без вида). */
+export const getPackage = (category: string) =>
+  packages.items.find((p) => p.category === category) ?? packages.items.find((p) => !p.category);
+
 export { extras, faq, included, intro, packages };

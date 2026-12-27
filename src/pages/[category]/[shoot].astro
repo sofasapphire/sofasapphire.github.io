@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 
 import Gallery from '@/components/portfolio/Gallery.astro';
+import PriceHint from '@/components/portfolio/PriceHint.astro';
 import ContactCta from '@/components/ui/ContactCta.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { getCategory } from '@/data/categories';
@@ -38,13 +39,14 @@ const { Content } = await render(shoot);
       <div class="story lead" data-reveal>
         <Content />
       </div>
+      <PriceHint category={category.slug} />
     </PageHeader>
     <div class="container gallery-wrap">
       <Gallery {photos} alt={shoot.data.title} />
     </div>
   </article>
 
-  <ContactCta title="Хотите такую же съёмку?" />
+  <ContactCta title="Хотите такую же съёмку?" requestHref={`/kontakty/?vid=${category.slug}`} />
 </BaseLayout>
 
 <style>
