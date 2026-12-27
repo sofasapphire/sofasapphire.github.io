@@ -11,7 +11,7 @@ import { look } from '@/data/pages/certificate';
     <div data-reveal>
       <p class="eyebrow">{look.eyebrow}</p>
       <h2>{look.title}</h2>
-      <p>{look.text}</p>
+      {look.text && <p>{look.text}</p>}
       <dl>
         {
           look.facts.map((f) => (

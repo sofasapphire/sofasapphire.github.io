@@ -17,7 +17,7 @@ collections:
         fields:
           - { name: eyebrow, label: Надпись над заголовком }
           - { name: title, label: Заголовок }
-          - { name: text, label: Текст, widget: text }
+          - { name: text, label: Текст (можно оставить пустым), widget: text, required: false }
           - name: facts
             label: Главное о сертификате
             label_singular: Пункт
