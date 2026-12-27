@@ -22,7 +22,7 @@ collections:
           - { name: buttonPortfolio, label: Кнопка портфолио }
 
       - name: intro
-        label: Вступление и три слова
+        label: Вступление
         file: src/data/pages/home/intro.json
         fields:
           - name: title
@@ -32,11 +32,33 @@ collections:
           - { name: subtitle, label: Подзаголовок }
           - { name: signature, label: Подпись прописью, hint: Например «by Sofa» }
           - { name: text, label: Текст, widget: text }
-          - name: words
-            label: Три слова (тёмная полоса)
+
+      - name: film
+        label: Живая плёнка (кадры плывут по тёмной полосе)
+        file: src/data/pages/home/film.json
+        fields:
+          - { name: title, label: Заголовок }
+          - name: frames
+            label: Кадры
+            label_singular: Кадр
             widget: list
-            min: 3
-            max: 3
+            min: 6
+            hint: Лучше 8–12 кадров из разных съёмок. Порядок меняется перетаскиванием
+            summary: '{{photoAlt}}'
+            fields:
+              - name: photo
+                label: Фото
+                widget: image
+                hint: Горизонтальное, показывается в пропорции 3:2
+              - { name: photoAlt, label: Что на фото, hint: Пара слов для поисковиков и незрячих }
+              - name: shoot
+                label: Какую съёмку открывать по нажатию
+                widget: relation
+                collection: shoots
+                value_field: '{{slug}}'
+                display_fields: [title]
+                search_fields: [title]
+                required: false
 
       - name: about
         label: Обо мне (короткий блок)

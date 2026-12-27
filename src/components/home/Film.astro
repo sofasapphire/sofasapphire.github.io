@@ -1,0 +1,165 @@
+---
+/**
+ * «Живая плёнка»: кадры из разных съёмок медленно плывут по тёмной полосе, по нажатию
+ * открывается съёмка. Данные — data/pages/home/film.json.
+ *
+ * Лента состоит из двух одинаковых половин и сдвигается ровно на одну, поэтому шва не видно.
+ * Под курсором и пальцем останавливается. Если в системе отключены анимации, ленту листают вручную.
+ */
+import { Image } from 'astro:assets';
+
+import { film, filmFrames } from '@/data/pages/home';
+import { getShoots, shootUrl } from '@/lib/shoots';
+
+// Скрытая или удалённая съёмка не ломает ленту: кадр останется, но без ссылки
+const shoots = await getShoots();
+const frames = filmFrames.map((frame) => {
+  const shoot = shoots.find((s) => s.id === frame.shoot);
+  return { ...frame, href: shoot && shootUrl(shoot), title: shoot?.data.title };
+});
+---
+
+<section class="bg-dark film" data-film>
+  <h2 class="container" data-reveal>{film.title}</h2>
+  <div class="film__window">
+    <div class="film__track" style={`--count: ${frames.length}`}>
+      {
+        [false, true].map((copy) => (
+          <ul class="film__half" aria-hidden={copy ? 'true' : undefined}>
+            {frames.map(({ image, photoAlt, href, title }) => {
+              const Tag = href ? 'a' : 'div';
+              return (
+                <li>
+                  <Tag class="film__frame" href={href} tabindex={copy && href ? -1 : undefined}>
+                    <Image
+                      src={image}
+                      alt={photoAlt}
+                      widths={[400, 600, 800]}
+                      sizes="(max-width: 860px) 250px, 360px"
+                    />
+                    {title && <span>{title}</span>}
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/film.ts';
+</script>
+
+<style>
+  .film {
+    --frame: 360px;
+    --gap: 12px;
+    --step: calc(var(--frame) + var(--gap));
+    padding-block: clamp(48px, 6vw, 80px);
+  }
+  h2 {
+    margin-bottom: clamp(24px, 3vw, 40px);
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .film__window {
+    overflow: hidden;
+  }
+  .film__track {
+    display: flex;
+    width: max-content;
+    animation: film calc(var(--count) * 7s) linear infinite;
+  }
+  .film__track:is(:hover, :active, :focus-within) {
+    animation-play-state: paused;
+  }
+  .film__half {
+    display: flex;
+    margin: 0;
+    padding: 28px 0;
+    /* Перфорация: 9 отверстий на кадр, чтобы рисунок сходился на стыке половин */
+    --hole: calc(var(--step) / 9);
+    background:
+      repeating-linear-gradient(
+          90deg,
+          var(--color-accent-soft) 0 calc(var(--hole) * 0.45),
+          transparent calc(var(--hole) * 0.45) var(--hole)
+        )
+        0 0 / 100% 12px no-repeat,
+      repeating-linear-gradient(
+          90deg,
+          var(--color-accent-soft) 0 calc(var(--hole) * 0.45),
+          transparent calc(var(--hole) * 0.45) var(--hole)
+        )
+        0 100% / 100% 12px no-repeat;
+    list-style: none;
+  }
+  li {
+    flex: none;
+    width: var(--step);
+    padding-right: var(--gap);
+  }
+  .film__frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    color: #fff;
+    text-decoration: none;
+  }
+  .film__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film__frame span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 40px 18px 12px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 65%));
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .film__frame:is(:hover, :focus-visible) span {
+    opacity: 1;
+  }
+  .film__frame:focus-visible {
+    outline: 3px solid var(--color-on-dark);
+    outline-offset: -3px;
+  }
+
+  @keyframes film {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .film {
+      --frame: 250px;
+      --gap: 8px;
+    }
+    .film__half {
+      padding-block: 22px;
+      background-size: 100% 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film__window {
+      overflow-x: auto;
+    }
+    .film__track {
+      animation: none;
+    }
+    .film__half[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

@@ -6,12 +6,13 @@ import type { ImageMetadata } from 'astro';
 
 import about from './about.json';
 import certificate from './certificate.json';
+import film from './film.json';
 import hero from './hero.json';
 import intro from './intro.json';
 
 import { imageFinder } from '@/lib/images';
 
-export { about, certificate, hero, intro };
+export { about, certificate, film, hero, intro };
 
 const image = imageFinder(
   import.meta.glob<{ default: ImageMetadata }>('/src/assets/home/*.{jpg,jpeg,png,webp}', {
@@ -21,3 +22,4 @@ const image = imageFinder(
 );
 
 export const aboutPhoto = { image: image(about.photo), alt: about.photoAlt };
+export const filmFrames = film.frames.map((f) => ({ ...f, image: image(f.photo) }));
