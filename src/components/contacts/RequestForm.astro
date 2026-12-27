@@ -3,6 +3,7 @@
  * Заявка на съёмку. Складывает ответы в готовое сообщение и открывает мессенджер:
  * сайт статический и сам ничего не хранит. Поведение — scripts/request-form.ts.
  * Вид съёмки можно передать в адресе: /kontakty/?vid=svadby (или ?vid=sertifikat).
+ * У сертификата вида съёмки и даты нет: эти поля прячутся, если пришли по ссылке с его страницы.
  */
 import { categories } from '@/data/categories';
 import { form } from '@/data/pages/contacts';
@@ -10,15 +11,15 @@ import { contacts } from '@/data/site';
 ---
 
 <form data-request data-telegram={contacts.telegram.url} data-instagram={contacts.instagram.url}>
-  <h2>{form.title}</h2>
-  <p>{form.text}</p>
+  <h2 data-title data-gift={form.giftTitle}>{form.title}</h2>
+  <p data-text data-gift={form.giftText}>{form.text}</p>
 
   <label>
     <span>Как вас зовут</span>
     <input name="name" autocomplete="given-name" required />
   </label>
   <div class="pair">
-    <label>
+    <label data-kind>
       <span>Что снимаем</span>
       <select name="kind">
         {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
@@ -32,8 +33,9 @@ import { contacts } from '@/data/site';
     </label>
   </div>
   <label>
-    <span>Пара слов о съёмке</span>
-    <textarea name="comment" rows="4" placeholder={form.commentHint}></textarea>
+    <span data-comment-label data-gift="Пара слов о подарке">Пара слов о съёмке</span>
+    <textarea name="comment" rows="4" placeholder={form.commentHint} data-gift={form.giftHint}
+    ></textarea>
   </label>
 
   <div class="send">

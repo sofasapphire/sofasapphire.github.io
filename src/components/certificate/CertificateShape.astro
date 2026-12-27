@@ -1,49 +1,91 @@
 ---
-/** Арка — силуэт подарочного сертификата. На главной и на странице «Сертификат». */
+/**
+ * Подарочный сертификат в форме алмаза: тот же рисунок, что в печатном макете
+ * (Брендбук/Исходники/cert_print.py). На главной и на странице «Сертификат».
+ */
 import { site } from '@/data/site';
 ---
 
-<div class="shape" aria-hidden="true">
-  <span class="shape__gem"></span>
-  <span class="shape__brand">{site.brand}</span>
-  <span class="shape__text">сертификат на съёмку</span>
-</div>
+<svg
+  class="gem"
+  viewBox="-6 -6 1312 1142"
+  role="img"
+  aria-label="Сертификат в форме алмаза с гранями сапфировых оттенков"
+>
+  <g class="gem__facets">
+    <path class="f1" d="M250 0 380 330H0Z"></path>
+    <path class="f2" d="M250 0H650L380 330Z"></path>
+    <path class="f3" d="M650 0 920 330H380Z"></path>
+    <path class="f4" d="M650 0H1050L920 330Z"></path>
+    <path class="f5" d="M1050 0 1300 330H920Z"></path>
+    <path class="f6" d="M0 330H380L650 1130Z"></path>
+    <path class="f7" d="M380 330H920L650 1130Z"></path>
+    <path class="f8" d="M920 330H1300L650 1130Z"></path>
+  </g>
+  <path class="f7" d="M150 332H1150L650 960Z"></path>
+  <g class="gem__text" text-anchor="middle">
+    <text class="gem__brand" x="650" y="512">{site.brand}</text>
+    <text class="gem__title" x="650" y="635">Подарочный</text>
+    <text class="gem__title" x="650" y="697">сертификат</text>
+  </g>
+</svg>
 
 <style>
-  .shape {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    width: clamp(190px, 24vw, 280px);
-    aspect-ratio: 3 / 4;
-    border: 1px solid var(--color-accent-soft);
-    border-radius: 999px 999px 4px 4px;
-    background: linear-gradient(160deg, var(--color-accent), var(--color-dark));
-    box-shadow:
-      14px 14px 0 -1px var(--shape-back, var(--color-dark)),
-      14px 14px 0 0 var(--color-accent-soft);
-    color: var(--color-on-dark);
-    text-align: center;
+  .gem {
+    display: block;
+    width: clamp(280px, 34vw, 440px);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 14px 22px rgb(20 18 40 / 28%));
   }
-  .shape__gem {
-    width: 10px;
-    height: 10px;
-    background: var(--color-accent-soft);
-    transform: rotate(45deg);
+  .gem__facets path {
+    stroke: var(--color-tint);
+    stroke-width: 4;
+    stroke-linejoin: round;
   }
-  .shape__brand {
+  .f1 {
+    fill: var(--color-accent-soft);
+  }
+  .f2 {
+    fill: color-mix(in srgb, var(--color-accent-soft) 65%, #fff);
+  }
+  .f3 {
+    fill: color-mix(in srgb, var(--color-accent-soft) 65%, var(--color-accent));
+  }
+  .f4 {
+    fill: color-mix(in srgb, var(--color-accent-soft) 92%, #fff);
+  }
+  .f5 {
+    fill: var(--color-accent);
+  }
+  .f6 {
+    fill: color-mix(in srgb, var(--color-accent) 50%, var(--color-dark));
+  }
+  .f7 {
+    fill: var(--color-dark);
+  }
+  .f8 {
+    fill: color-mix(in srgb, var(--color-dark) 80%, #000);
+  }
+  .gem__text {
+    fill: var(--color-on-dark);
+  }
+  .gem__brand {
     font-family: var(--font-script);
-    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-    line-height: 1;
+    font-size: 128px;
     letter-spacing: 0;
-    white-space: nowrap;
   }
-  .shape__text {
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
+  .gem__title {
+    font-family: var(--font-heading);
+    font-size: 56px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+
+  @media (max-width: 420px) {
+    .gem {
+      width: min(300px, 80vw);
+    }
   }
 </style>

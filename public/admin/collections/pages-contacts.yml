@@ -18,4 +18,7 @@ collections:
           - { name: title, label: Заголовок }
           - { name: text, label: Пояснение, widget: text }
           - { name: commentHint, label: Подсказка в поле «Пара слов о съёмке» }
+          - { name: giftTitle, label: Заголовок для сертификата }
+          - { name: giftText, label: Пояснение для сертификата, widget: text }
+          - { name: giftHint, label: Подсказка в поле «Пара слов о подарке» }
           - { name: note, label: Приписка под кнопками, widget: text }

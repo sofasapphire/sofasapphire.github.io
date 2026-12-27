@@ -10,11 +10,23 @@ if (form) {
   const wanted = new URLSearchParams(location.search).get('vid');
   if (wanted && [...kind.options].some((o) => o.value === wanted)) kind.value = wanted;
 
-  // У сертификата даты нет: её выберет тот, кому его подарят
+  // У сертификата нет ни вида съёмки, ни даты: их выберет тот, кому его подарят
   const isGift = () => kind.value === 'sertifikat';
-  const toggleDate = () => (dateLabel.hidden = isGift());
-  kind.addEventListener('change', toggleDate);
-  toggleDate();
+  form.querySelector<HTMLElement>('[data-kind]')!.hidden = wanted === 'sertifikat';
+  const swaps = [...form.querySelectorAll<HTMLElement>('[data-gift]')].map((el) => {
+    const hint = el instanceof HTMLTextAreaElement;
+    return { el, hint, usual: hint ? el.placeholder : (el.textContent ?? '') };
+  });
+  const update = () => {
+    dateLabel.hidden = isGift();
+    for (const { el, hint, usual } of swaps) {
+      const text = isGift() ? (el.dataset.gift ?? usual) : usual;
+      if (hint) (el as HTMLTextAreaElement).placeholder = text;
+      else el.textContent = text;
+    }
+  };
+  kind.addEventListener('change', update);
+  update();
 
   const message = () => {
     const value = (name: string) => String(new FormData(form).get(name) ?? '').trim();

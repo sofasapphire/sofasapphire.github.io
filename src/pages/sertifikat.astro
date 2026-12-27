@@ -10,10 +10,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Подарочный сертификат на фотосессию"
-  description="Подарочный сертификат на съёмку у фотографа Софы в Бресте: в форме арки, в конверте с сапфировой печатью. Действует полгода."
+  description="Подарочный сертификат на съёмку у фотографа Софы в Бресте: 200 BYN, 1 час любой съёмки. В форме алмаза, в подарочной упаковке. Действует полгода."
 >
   <PageHeader eyebrow={intro.eyebrow} title={intro.title} subtitle={intro.subtitle} />
   <CertificateLook />
   <CertificateSteps />
-  <ContactCta title="Кому подарим съёмку?" />
+  <ContactCta title="Кому подарим съёмку?" requestHref="/kontakty/?vid=sertifikat" />
 </BaseLayout>
