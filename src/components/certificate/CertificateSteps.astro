@@ -31,6 +31,11 @@ import { steps } from '@/data/pages/certificate';
     list-style: none;
   }
   li {
+    /* Номер, название и описание стоят на общих линиях у всех карточек */
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding: clamp(24px, 3vw, 36px);
     border-top: 3px solid var(--color-accent);
     background: var(--color-bg);

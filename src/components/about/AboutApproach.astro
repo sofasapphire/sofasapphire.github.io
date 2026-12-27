@@ -31,6 +31,11 @@ import { approach } from '@/data/pages/about';
     list-style: none;
   }
   .card {
+    /* Названия и тексты соседних карточек стоят на общих линиях */
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding: clamp(28px, 4vw, 44px);
     border-top: 3px solid var(--color-accent);
     background: var(--color-bg);

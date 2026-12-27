@@ -33,6 +33,13 @@ import { included } from '@/data/pages/prices';
     list-style: none;
     text-align: center;
   }
+  li {
+    /* Названия и тексты соседних карточек стоят на общих линиях */
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
   h3 {
     margin-bottom: 0.4em;
     font-size: 1.5rem;
