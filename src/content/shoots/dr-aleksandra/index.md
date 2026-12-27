@@ -1,6 +1,6 @@
 ---
 title: 'День рождения Александра'
-category: semya
+category: reportazh
 date: 2025-07-06
 cover: ./00330.jpg
 coverAlt: 'Александр с женой в саду'

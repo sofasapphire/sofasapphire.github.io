@@ -1,6 +1,6 @@
 ---
 title: 'Первый день рождения Кости'
-category: semya
+category: reportazh
 date: 2025-05-08
 cover: ./00490.jpg
 coverAlt: 'Мама с Костей на руках у шаров'

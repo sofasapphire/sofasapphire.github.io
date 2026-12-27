@@ -28,6 +28,11 @@ const adminDevRoute = {
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
+  // Съёмки переехали в другой вид: старые ссылки продолжают работать
+  redirects: {
+    '/semya/dr-kosti/': '/reportazh/dr-kosti/',
+    '/semya/dr-aleksandra/': '/reportazh/dr-aleksandra/',
+  },
   integrations: [adminDevRoute, dropUnusedPhotos],
   image: {
     // Оптимизацией фото занимается Astro (sharp): webp + несколько размеров.
