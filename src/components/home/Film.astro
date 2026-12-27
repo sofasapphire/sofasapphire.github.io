@@ -1,53 +1,49 @@
 ---
 /**
  * «Живая плёнка»: кадры из разных съёмок медленно плывут по тёмной полосе, по нажатию
- * открывается съёмка. Данные — data/pages/home/film.json.
+ * открывается съёмка. Заголовок — data/pages/home/film.json, кадры — поле film у съёмок (lib/film.ts).
  *
  * Лента состоит из двух одинаковых половин и сдвигается ровно на одну, поэтому шва не видно.
  * Под курсором и пальцем останавливается. Если в системе отключены анимации, ленту листают вручную.
  */
 import { Image } from 'astro:assets';
 
-import { film, filmFrames } from '@/data/pages/home';
-import { getShoots, shootUrl } from '@/lib/shoots';
+import { film } from '@/data/pages/home';
+import { getFilmFrames } from '@/lib/film';
 
-// Скрытая или удалённая съёмка не ломает ленту: кадр останется, но без ссылки
-const shoots = await getShoots();
-const frames = filmFrames.map((frame) => {
-  const shoot = shoots.find((s) => s.id === frame.shoot);
-  return { ...frame, href: shoot && shootUrl(shoot), title: shoot?.data.title };
-});
+const frames = await getFilmFrames();
 ---
 
-<section class="bg-dark film" data-film>
-  <h2 class="container" data-reveal>{film.title}</h2>
-  <div class="film__window">
-    <div class="film__track" style={`--count: ${frames.length}`}>
-      {
-        [false, true].map((copy) => (
-          <ul class="film__half" aria-hidden={copy ? 'true' : undefined}>
-            {frames.map(({ image, photoAlt, href, title }) => {
-              const Tag = href ? 'a' : 'div';
-              return (
+{
+  frames.length > 0 && (
+    <section class="bg-dark film" data-film>
+      <h2 class="container" data-reveal>
+        {film.title}
+      </h2>
+      <div class="film__window">
+        <div class="film__track" style={`--count: ${frames.length}`}>
+          {[false, true].map((copy) => (
+            <ul class="film__half" aria-hidden={copy ? 'true' : undefined}>
+              {frames.map(({ image, alt, href, title }) => (
                 <li>
-                  <Tag class="film__frame" href={href} tabindex={copy && href ? -1 : undefined}>
+                  <a class="film__frame" href={href} tabindex={copy ? -1 : undefined}>
                     <Image
                       src={image}
-                      alt={photoAlt}
+                      {alt}
                       widths={[400, 600, 800]}
                       sizes="(max-width: 860px) 250px, 360px"
                     />
-                    {title && <span>{title}</span>}
-                  </Tag>
+                    <span>{title}</span>
+                  </a>
                 </li>
-              );
-            })}
-          </ul>
-        ))
-      }
-    </div>
-  </div>
-</section>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <script>
   import '@/scripts/film.ts';

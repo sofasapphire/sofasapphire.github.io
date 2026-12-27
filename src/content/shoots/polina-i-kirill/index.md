@@ -5,6 +5,8 @@ date: 2024-09-19
 cover: ./00051.jpg
 coverAlt: 'Полина и Кирилл смеются в обнимку'
 subtitle: 'Студийная love story — светлая и чёрно-белая'
+film:
+  - ./00221.jpg
 photos:
   - ./00018.jpg
   - ./00051.jpg

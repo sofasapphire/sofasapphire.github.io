@@ -34,31 +34,12 @@ collections:
           - { name: text, label: Текст, widget: text }
 
       - name: film
-        label: Живая плёнка (кадры плывут по тёмной полосе)
+        label: Живая плёнка (заголовок)
         file: src/data/pages/home/film.json
         fields:
-          - { name: title, label: Заголовок }
-          - name: frames
-            label: Кадры
-            label_singular: Кадр
-            widget: list
-            min: 6
-            hint: Лучше 8–12 кадров из разных съёмок. Порядок меняется перетаскиванием
-            summary: '{{photoAlt}}'
-            fields:
-              - name: photo
-                label: Фото
-                widget: image
-                hint: Горизонтальное, показывается в пропорции 3:2
-              - { name: photoAlt, label: Что на фото, hint: Пара слов для поисковиков и незрячих }
-              - name: shoot
-                label: Какую съёмку открывать по нажатию
-                widget: relation
-                collection: shoots
-                value_field: '{{slug}}'
-                display_fields: [title]
-                search_fields: [title]
-                required: false
+          - name: title
+            label: Заголовок
+            hint: Кадры выбираются в самих съёмках — поле «Кадры для живой плёнки»
 
       - name: about
         label: Обо мне (короткий блок)

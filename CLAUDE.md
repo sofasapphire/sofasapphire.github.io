@@ -5,29 +5,29 @@
 
 ## Куда идти за чем
 
-| Задача                            | Файл                                                                                                                                    |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Контакты, имя, меню               | `src/data/site.ts`                                                                                                                      |
-| Виды съёмки                       | `src/data/categories.json` (админка → «Настройки сайта»)                                                                                |
-| Отзывы                            | `src/data/reviews.json` (админка → «Настройки сайта»)                                                                                   |
-| Тексты блоков главной             | `src/data/pages/home/<блок>.json` (админка → «Главная страница»)                                                                        |
-| Надпись на первом экране (баннер) | `src/data/pages/home/hero.json` (админка → «Главная страница → Баннер»), вёрстка — `components/home/HeroSlider.astro`                   |
-| Слайды первого экрана             | `src/content/slides/<slug>/index.md` + фото (админка → «Слайдер на главной»)                                                            |
-| Живая плёнка на главной           | `src/data/pages/home/film.json`, фото — `src/assets/home/film-*`, вёрстка — `components/home/Film.astro`                                |
-| Портрет в «Обо мне»               | `about.json` → поле `photo` (админка → «Главная страница → Обо мне»), файлы — `src/assets/home/`                                        |
-| Страница «Обо мне»                | тексты — `src/data/pages/about/<блок>.json`, фото — `src/assets/about/`, вёрстка — `components/about/` (админка → «Страница „Обо мне“») |
-| Страница «Цены»                   | тексты — `src/data/pages/prices/<блок>.json`, вёрстка — `components/prices/` (админка → «Страница „Цены“»)                              |
-| Страница «Сертификат»             | тексты — `src/data/pages/certificate/<блок>.json`, вёрстка — `components/certificate/`                                                  |
-| Страница «Контакты», заявка       | тексты — `src/data/pages/contacts/<блок>.json`, вёрстка — `components/contacts/`, логика — `src/scripts/request-form.ts`                |
-| Блок «Давайте снимем ваш момент»  | `src/data/blocks/contact-cta.json` (админка → «Общие блоки»)                                                                            |
-| Съёмка: текст, обложка, фото      | `src/content/shoots/<slug>/index.md`; схема — `src/content/schemas/shoots.ts`                                                           |
-| Раздел админки                    | `public/admin/collections/<раздел>.yml`, подключение — `admin/index.html`                                                               |
-| Цвета, шрифты, размеры            | `src/styles/tokens.css`                                                                                                                 |
-| Вёрстка блока главной             | `src/components/home/<Блок>.astro`                                                                                                      |
-| Порядок блоков главной            | `src/pages/index.astro`                                                                                                                 |
-| «Портфолио» (все съёмки + фильтр) | `src/pages/portfolio.astro`, сетка — `components/portfolio/ShootGrid.astro`                                                             |
-| Галерея съёмки                    | `components/portfolio/Gallery.astro`, раскладка — `src/lib/masonry.ts`                                                                  |
-| Поведение в браузере              | `src/scripts/<функция>.ts` (по файлу на функцию)                                                                                        |
+| Задача                            | Файл                                                                                                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Контакты, имя, меню               | `src/data/site.ts`                                                                                                                                                                                           |
+| Виды съёмки                       | `src/data/categories.json` (админка → «Настройки сайта»)                                                                                                                                                     |
+| Отзывы                            | `src/data/reviews.json` (админка → «Настройки сайта»)                                                                                                                                                        |
+| Тексты блоков главной             | `src/data/pages/home/<блок>.json` (админка → «Главная страница»)                                                                                                                                             |
+| Надпись на первом экране (баннер) | `src/data/pages/home/hero.json` (админка → «Главная страница → Баннер»), вёрстка — `components/home/HeroSlider.astro`                                                                                        |
+| Слайды первого экрана             | `src/content/slides/<slug>/index.md` + фото (админка → «Слайдер на главной»)                                                                                                                                 |
+| Живая плёнка на главной           | кадры — поле `film` в `index.md` съёмок (админка → съёмка → «Кадры для живой плёнки»), сборка ленты — `src/lib/film.ts`, заголовок — `src/data/pages/home/film.json`, вёрстка — `components/home/Film.astro` |
+| Портрет в «Обо мне»               | `about.json` → поле `photo` (админка → «Главная страница → Обо мне»), файлы — `src/assets/home/`                                                                                                             |
+| Страница «Обо мне»                | тексты — `src/data/pages/about/<блок>.json`, фото — `src/assets/about/`, вёрстка — `components/about/` (админка → «Страница „Обо мне“»)                                                                      |
+| Страница «Цены»                   | тексты — `src/data/pages/prices/<блок>.json`, вёрстка — `components/prices/` (админка → «Страница „Цены“»)                                                                                                   |
+| Страница «Сертификат»             | тексты — `src/data/pages/certificate/<блок>.json`, вёрстка — `components/certificate/`                                                                                                                       |
+| Страница «Контакты», заявка       | тексты — `src/data/pages/contacts/<блок>.json`, вёрстка — `components/contacts/`, логика — `src/scripts/request-form.ts`                                                                                     |
+| Блок «Давайте снимем ваш момент»  | `src/data/blocks/contact-cta.json` (админка → «Общие блоки»)                                                                                                                                                 |
+| Съёмка: текст, обложка, фото      | `src/content/shoots/<slug>/index.md`; схема — `src/content/schemas/shoots.ts`                                                                                                                                |
+| Раздел админки                    | `public/admin/collections/<раздел>.yml`, подключение — `admin/index.html`                                                                                                                                    |
+| Цвета, шрифты, размеры            | `src/styles/tokens.css`                                                                                                                                                                                      |
+| Вёрстка блока главной             | `src/components/home/<Блок>.astro`                                                                                                                                                                           |
+| Порядок блоков главной            | `src/pages/index.astro`                                                                                                                                                                                      |
+| «Портфолио» (все съёмки + фильтр) | `src/pages/portfolio.astro`, сетка — `components/portfolio/ShootGrid.astro`                                                                                                                                  |
+| Галерея съёмки                    | `components/portfolio/Gallery.astro`, раскладка — `src/lib/masonry.ts`                                                                                                                                       |
+| Поведение в браузере              | `src/scripts/<функция>.ts` (по файлу на функцию)                                                                                                                                                             |
 
 ## Структура: маленькие файлы по смыслу
 

@@ -22,4 +22,3 @@ const image = imageFinder(
 );
 
 export const aboutPhoto = { image: image(about.photo), alt: about.photoAlt };
-export const filmFrames = film.frames.map((f) => ({ ...f, image: image(f.photo) }));

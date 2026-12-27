@@ -27,6 +27,8 @@ export const shoots = defineCollection({
       /** Подпись под названием в списке съёмок. */
       subtitle: z.string().optional(),
       photos: z.array(localImage(ctx)).default([]),
+      /** Кадры этой съёмки в «Живой плёнке» на главной (lib/film.ts). Пусто — съёмки в ленте нет. */
+      film: z.preprocess((value) => value || [], z.array(localImage(ctx))),
       /** Скрыть съёмку с сайта, не удаляя её. */
       draft: z.boolean().default(false),
     }),
